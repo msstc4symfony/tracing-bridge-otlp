@@ -8,11 +8,13 @@ use Override;
 use Psr\Cache\CacheItemInterface;
 use Symfony\Component\Cache\Adapter\AdapterInterface;
 use Symfony\Component\Cache\CacheItem;
+use Symfony\Contracts\Service\ResetInterface;
 
 /**
- * Counts the lookups of the pool it decorates, as a metrics bundle would.
+ * Counts the lookups of the pool it decorates, as a metrics bundle would. Resettable like the pool it decorates:
+ * Symfony 8.2 resets cache pools when the kernel shuts down.
  */
-final class CountingPool implements AdapterInterface
+final class CountingPool implements AdapterInterface, ResetInterface
 {
     private int $lookups = 0;
 
@@ -97,5 +99,13 @@ final class CountingPool implements AdapterInterface
     public function commit(): bool
     {
         return $this->inner->commit();
+    }
+
+    #[Override]
+    public function reset(): void
+    {
+        if ($this->inner instanceof ResetInterface) {
+            $this->inner->reset();
+        }
     }
 }
