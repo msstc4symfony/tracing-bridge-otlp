@@ -213,8 +213,9 @@ final class KernelExportTest extends TestCase
 
     public function testTheAttributeLimitIsReadWhenTheContainerRuns(): void
     {
-        $compiled = $this->compiledContainerFile($this->boot());
-        $this->kernel?->shutdown();
+        $kernel = $this->boot();
+        $compiled = $this->compiledContainerFile($kernel);
+        $kernel->shutdown();
         $compiledAt = filemtime($compiled);
         putenv('OTEL_ATTRIBUTE_VALUE_LENGTH_LIMIT=3');
 
