@@ -59,7 +59,6 @@
     "phpstan/phpstan-symfony": "^2.0",
     "phpunit/phpunit": ">=11.0",
     "rector/rector": "^2.1",
-    "roave/security-advisories": "dev-latest",
     "symfony/console": "^7.4|^8.0",
     "symfony/filesystem": "^7.4|^8.0",
     "symfony/framework-bundle": "^7.4|^8.0",
