@@ -55,6 +55,7 @@
     "deptrac/deptrac": "^4.6",
     "friendsofphp/php-cs-fixer": "^3.76",
     "infection/infection": "^0.32",
+    "msstc4php/phpstan-rules": "^0.2",
     "phpstan/extension-installer": "^1.4",
     "phpstan/phpstan": "^2.1",
     "phpstan/phpstan-strict-rules": "^2.0",

@@ -1,8 +1,8 @@
 version: 2
 updates:
-  # Composer manifests. Both `composer.json` (published) and `composer-ci.json`
-  # (full dev toolchain) live at the repo root, so a single ecosystem entry
-  # covers them.
+  # Dependabot reads composer.json only, and without a tracked composer.lock it
+  # opens a PR when a release falls outside a constraint (a new major). The same
+  # constraint in composer-ci.json is bumped in that PR by hand.
   - package-ecosystem: composer
     directory: /
     schedule:
@@ -18,6 +18,11 @@ updates:
       prefix: composer
       include: scope
     groups:
+      # A release of one family package usually needs the same bump in its bridges.
+      family:
+        patterns:
+          - "msstc4symfony/*"
+          - "msstc4php/*"
       symfony:
         patterns:
           - "symfony/*"
