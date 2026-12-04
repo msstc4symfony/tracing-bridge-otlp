@@ -143,3 +143,8 @@
 - 1.2.2: one pause per signal (`ExportPause`, keys `…paused_until` for spans, `…logs_paused_until` for logs). The shared
   pause of 1.2.0/1.2.1 let a collector without a log pipeline (404 on /v1/logs) stop every span — found by the
   showcase e2e after Alloy kept its old config (bind-mounted config, `compose up --build` does not restart Alloy).
+
+## Symfony 8.2 (2026-11-30 UTC)
+
+- Kernel shutdown resets cache pools (`reset(true)`): a decorator of a pool must implement `ResetInterface`. The test
+  fixture `CountingPool` (decorates `cache.app`) forwards `reset()`; without it `KernelExportTest` fatals on shutdown.
