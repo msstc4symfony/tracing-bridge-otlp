@@ -19,20 +19,6 @@
     "profiling"
   ],
   "prefer-stable": true,
-  "repositories": [
-    {
-      "type": "vcs",
-      "url": "https://github.com/msstc4symfony/profiling-bundle"
-    },
-    {
-      "type": "vcs",
-      "url": "https://github.com/msstc4symfony/tracing-bridge-profiling"
-    },
-    {
-      "type": "vcs",
-      "url": "https://github.com/msstc4symfony/tracing-bundle"
-    }
-  ],
   "autoload": {
     "psr-4": {
       "Msstc4Symfony\\TracingBridgeOtlp\\": "src/"

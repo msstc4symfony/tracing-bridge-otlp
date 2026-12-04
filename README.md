@@ -21,13 +21,7 @@ OpenTelemetry SDK does not run the spans: it would make up ids of its own.
 
 ## Installation
 
-The packages are not on Packagist yet, so register their GitHub repositories first:
-
 ```sh
-composer config repositories.msstc4symfony-profiling vcs https://github.com/msstc4symfony/profiling-bundle
-composer config repositories.msstc4symfony-tracing vcs https://github.com/msstc4symfony/tracing-bundle
-composer config repositories.msstc4symfony-tracing-bridge-profiling vcs https://github.com/msstc4symfony/tracing-bridge-profiling
-composer config repositories.msstc4symfony-tracing-bridge-otlp vcs https://github.com/msstc4symfony/tracing-bridge-otlp
 composer require msstc4symfony/tracing-bridge-otlp
 ```
 
@@ -210,8 +204,7 @@ The bundle class `Msstc4Symfony\TracingBridgeOtlp\TracingBridgeOtlpBundle` and i
 
 ## Local development
 
-`composer-ci.json` installs profiling-bundle, tracing-bundle and tracing-bridge-profiling from their GitHub
-repositories.
+`composer-ci.json` installs profiling-bundle, tracing-bundle and tracing-bridge-profiling.
 
 ```sh
 make install-ci                        # composer-ci.json profile with every CI tool
