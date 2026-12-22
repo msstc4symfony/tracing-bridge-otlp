@@ -12,6 +12,7 @@ use OpenTelemetry\Contrib\Otlp\OtlpUtil;
 use OpenTelemetry\Contrib\Otlp\Protocols;
 use OpenTelemetry\SDK\Common\Configuration\Configuration;
 use OpenTelemetry\SDK\Common\Configuration\Defaults;
+use OpenTelemetry\SDK\Common\Configuration\Resolver\CompositeResolver;
 use OpenTelemetry\SDK\Common\Configuration\Variables;
 
 /**
@@ -123,10 +124,11 @@ final readonly class ExporterSettings
      */
     private static function protocolFromEnvironment(string $signal): string
     {
-        $variable = self::SIGNAL_PREFIXES[$signal] . 'PROTOCOL';
-        $protocol = Configuration::has($variable)
-            ? Configuration::getEnum($variable)
-            : Configuration::getEnum(Variables::OTEL_EXPORTER_OTLP_PROTOCOL, Defaults::OTEL_EXPORTER_OTLP_PROTOCOL);
+        $protocol = self::rawEnum(
+            self::SIGNAL_PREFIXES[$signal] . 'PROTOCOL',
+            Variables::OTEL_EXPORTER_OTLP_PROTOCOL,
+            Defaults::OTEL_EXPORTER_OTLP_PROTOCOL,
+        );
 
         return in_array($protocol, self::PROTOCOLS, true)
             ? $protocol
@@ -211,13 +213,30 @@ final readonly class ExporterSettings
      */
     private static function compression(string $signal): string
     {
-        $variable = self::SIGNAL_PREFIXES[$signal] . 'COMPRESSION';
-        $compression = Configuration::has($variable)
-            ? Configuration::getEnum($variable)
-            : Configuration::getEnum(Variables::OTEL_EXPORTER_OTLP_COMPRESSION, self::DEFAULT_COMPRESSION);
+        $compression = self::rawEnum(
+            self::SIGNAL_PREFIXES[$signal] . 'COMPRESSION',
+            Variables::OTEL_EXPORTER_OTLP_COMPRESSION,
+            self::DEFAULT_COMPRESSION,
+        );
 
         return in_array($compression, self::COMPRESSIONS, true)
             ? $compression
             : throw new LogicException(sprintf('The OTLP compression "%s" is not supported; use none or gzip.', $compression));
+    }
+
+    /**
+     * Not Configuration::getEnum(): since open-telemetry/sdk 1.21 it replaces a value outside the specification's
+     * list with the default, with only a warning, so a misspelt setting would pass instead of failing the boot.
+     */
+    private static function rawEnum(string $variable, string $generalVariable, string $default): string
+    {
+        $resolver = CompositeResolver::instance();
+        $value = match (true) {
+            $resolver->hasVariable($variable) => $resolver->resolve($variable),
+            $resolver->hasVariable($generalVariable) => $resolver->resolve($generalVariable),
+            default => $default,
+        };
+
+        return is_scalar($value) ? strtolower(trim((string) $value)) : $default;
     }
 }

@@ -4,6 +4,15 @@ All notable changes to this bundle are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow
 [Semantic Versioning](https://semver.org/); dates are UTC.
 
+## [1.2.3] - 2026-12-22
+
+### Fixed
+
+- open-telemetry/sdk 1.21 replaces a protocol or compression outside the OpenTelemetry list (`brotli`,
+  `http/protobuff`) with the default and only warns, so such a value no longer failed the boot: it exported with
+  `http/protobuf` or no compression. The bridge now reads the raw `OTEL_EXPORTER_OTLP_[TRACES_|LOGS_]PROTOCOL` and
+  `…COMPRESSION` values again and throws the same `LogicException` as before for any value it cannot use.
+
 ## [1.2.2] - 2026-10-27
 
 ### Fixed
@@ -90,6 +99,7 @@ All notable changes to this bundle are documented here. The format follows
   `OTEL_EXPORTER_OTLP_*` (endpoint, protocol, headers, compression, certificates), `OTEL_SERVICE_NAME` and
   `OTEL_RESOURCE_ATTRIBUTES` variables as fallbacks.
 
+[1.2.3]: https://github.com/msstc4symfony/tracing-bridge-otlp/releases/tag/v1.2.3
 [1.2.2]: https://github.com/msstc4symfony/tracing-bridge-otlp/releases/tag/v1.2.2
 [1.2.1]: https://github.com/msstc4symfony/tracing-bridge-otlp/releases/tag/v1.2.1
 [1.2.0]: https://github.com/msstc4symfony/tracing-bridge-otlp/releases/tag/v1.2.0

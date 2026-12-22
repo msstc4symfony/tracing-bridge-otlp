@@ -194,6 +194,23 @@ final class ExporterSettingsTest extends TestCase
         ExporterSettings::resolve(null, null, 1000);
     }
 
+    public function testAProtocolOutsideTheSpecificationIsRejected(): void
+    {
+        putenv('OTEL_EXPORTER_OTLP_TRACES_PROTOCOL=http/protobuff');
+
+        $this->expectException(LogicException::class);
+
+        ExporterSettings::resolve(null, null, 1000);
+    }
+
+    public function testTheSignalCompressionWinsOverTheGeneralOne(): void
+    {
+        putenv('OTEL_EXPORTER_OTLP_COMPRESSION=brotli');
+        putenv('OTEL_EXPORTER_OTLP_TRACES_COMPRESSION=GZIP');
+
+        self::assertSame('gzip', ExporterSettings::resolve(null, null, 1000)->compression);
+    }
+
     public function testTheTimeoutIsTheConfiguredOneWhateverTheVariable(): void
     {
         putenv('OTEL_EXPORTER_OTLP_TIMEOUT=10000');
