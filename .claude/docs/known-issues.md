@@ -148,3 +148,10 @@
 
 - Kernel shutdown resets cache pools (`reset(true)`): a decorator of a pool must implement `ResetInterface`. The test
   fixture `CountingPool` (decorates `cache.app`) forwards `reset()`; without it `KernelExportTest` fatals on shutdown.
+
+## open-telemetry/sdk 1.21: `Configuration::getEnum()` подменяет неизвестное значение (2026-12-22 UTC)
+
+С 1.21 `getEnum()` для переменных со списком известных значений (`KnownValues`) вместо неизвестного (`brotli`,
+`http/protobuff`) возвращает значение по умолчанию и пишет warning. `ExporterSettings` читает протокол и сжатие через
+`CompositeResolver::instance()` (`rawEnum()`: сигнальная переменная → общая → default, `strtolower(trim())`), чтобы
+опечатка по-прежнему валила загрузку `LogicException` (1.2.3).
